@@ -1,0 +1,7 @@
+---
+- name: Restart cloudwatch agent
+  command: >
+    /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl
+    -a fetch-config -m ec2 -s
+    -c file:/tmp/cw-agent-config.json
+  become: yes

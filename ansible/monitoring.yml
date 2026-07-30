@@ -1,0 +1,10 @@
+---
+- name: Install and configure CloudWatch Agent on all servers
+  hosts: all_servers
+  become: yes
+
+  vars:
+    app_environment: dev
+
+  roles:
+    - cloudwatch
